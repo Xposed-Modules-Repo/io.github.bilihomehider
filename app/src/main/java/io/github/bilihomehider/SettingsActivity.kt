@@ -161,6 +161,9 @@ class SettingsActivity : ComponentActivity() {
         if (ex.containsKey(BridgeContract.KEY_MUTE_PLAYER)) {
             cur = cur.copy(mutePlayer = ex.getBoolean(BridgeContract.KEY_MUTE_PLAYER)); handled = true
         }
+        if (ex.containsKey(BridgeContract.KEY_HIDE_SEARCH_HINT)) {
+            cur = cur.copy(hideSearchHint = ex.getBoolean(BridgeContract.KEY_HIDE_SEARCH_HINT)); handled = true
+        }
         if (ex.containsKey(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME)) {
             cur = cur.copy(adaptiveOverlayTheme = ex.getBoolean(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME)); handled = true
         }

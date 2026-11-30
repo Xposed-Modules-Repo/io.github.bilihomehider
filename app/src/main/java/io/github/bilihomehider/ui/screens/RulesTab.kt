@@ -353,6 +353,13 @@ fun RulesTab(
                 )
 
                 SwitchRow(
+                    title = s.toggleHideSearchHintTitle,
+                    subtitle = s.toggleHideSearchHintSubtitle,
+                    checked = config.hideSearchHint,
+                    onCheckedChange = { onUpdateConfig(config.copy(hideSearchHint = it)) }
+                )
+
+                SwitchRow(
                     title = s.toggleShowHintTitle,
                     subtitle = s.toggleShowHintSubtitle,
                     checked = config.showHint,

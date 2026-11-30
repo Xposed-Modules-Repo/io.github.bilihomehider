@@ -110,6 +110,8 @@ data class AppStrings(
     val toggleAdaptiveThemeSubtitle: String,
     val toggleMuteTitle: String,
     val toggleMuteSubtitle: String,
+    val toggleHideSearchHintTitle: String,
+    val toggleHideSearchHintSubtitle: String,
     val toggleShowHintTitle: String,
     val toggleShowHintSubtitle: String,
     val customQuoteLabel: String,
@@ -152,6 +154,7 @@ data class AppStrings(
     val toastHostNotFound: String,
 
     // Host Overlay & Dialogs (Bilibili process)
+    val searchBarPlaceholder: String,
     val overlayTitle: String,
     val overlayFooterHint: String,
     val badgeFocus: String,
@@ -339,6 +342,8 @@ data class AppStrings(
             toggleAdaptiveThemeSubtitle = "开启后日间为极简纸白、夜间为纯黑；关闭则全天使用 AMOLED 纯黑",
             toggleMuteTitle = "静音首页自动播放视频与直播",
             toggleMuteSubtitle = "防止首页推荐预览或直播流后台漏音，切入视频详情立即恢复出声",
+            toggleHideSearchHintTitle = "屏蔽搜索栏联想词",
+            toggleHideSearchHintSubtitle = "隐藏顶部搜索框与搜索页输入框里的热搜和 UP 主更新推荐词，保留搜索功能",
             toggleShowHintTitle = "在遮罩上显示提示语",
             toggleShowHintSubtitle = "默认关闭；开启后显示自定义自律语录与底部引导文字",
             customQuoteLabel = "自定义自律提示语",
@@ -378,6 +383,7 @@ data class AppStrings(
             toastStatsCleared = "已清空本地统计记录",
             toastHostNotFound = "未找到已安装的哔哩哔哩客户端",
 
+            searchBarPlaceholder = "搜索",
             overlayTitle = "首页推荐已屏蔽",
             overlayFooterHint = "顶部搜索、动态、收藏与视频播放照常可用",
             badgeFocus = "专注模式",
@@ -547,6 +553,8 @@ data class AppStrings(
             toggleAdaptiveThemeSubtitle = "Clean paper white in light mode, pure black in dark mode; turn off for always black",
             toggleMuteTitle = "Mute home auto-playing videos & live",
             toggleMuteSubtitle = "Prevents background audio leak on home feeds; video details restore audio immediately",
+            toggleHideSearchHintTitle = "Hide search bar hints",
+            toggleHideSearchHintSubtitle = "Replaces trending and creator-update prompts in search bars with a plain placeholder",
             toggleShowHintTitle = "Show reminder text on shield",
             toggleShowHintSubtitle = "Off by default; shows custom prompt and footer tip when enabled",
             customQuoteLabel = "Custom focus prompt",
@@ -586,6 +594,7 @@ data class AppStrings(
             toastStatsCleared = "Local stats cleared",
             toastHostNotFound = "Bilibili app not installed",
 
+            searchBarPlaceholder = "Search",
             overlayTitle = "Home Feed Blocked",
             overlayFooterHint = "Search, Dynamics, Collections, and Playback remain available",
             badgeFocus = "Focus Mode",

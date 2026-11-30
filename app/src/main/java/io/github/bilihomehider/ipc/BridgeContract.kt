@@ -22,6 +22,7 @@ object BridgeContract {
     // Config keys
     const val KEY_MASTER_ENABLED = "master_enabled"
     const val KEY_MUTE_PLAYER = "mute_player"
+    const val KEY_HIDE_SEARCH_HINT = "hide_search_hint"
     const val KEY_ADAPTIVE_OVERLAY_THEME = "adaptive_overlay_theme"
     const val KEY_HIDE_MALL_TAB = "hide_mall_tab"
     const val KEY_HIDE_PUBLISH_BUTTON = "hide_publish_button"
@@ -81,6 +82,7 @@ object BridgeContract {
         val c = config.sanitized()
         putBoolean(KEY_MASTER_ENABLED, c.masterEnabled)
         putBoolean(KEY_MUTE_PLAYER, c.mutePlayer)
+        putBoolean(KEY_HIDE_SEARCH_HINT, c.hideSearchHint)
         putBoolean(KEY_ADAPTIVE_OVERLAY_THEME, c.adaptiveOverlayTheme)
         putBoolean(KEY_HIDE_MALL_TAB, c.hideMallTab)
         putBoolean(KEY_HIDE_PUBLISH_BUTTON, c.hidePublishButton)
@@ -114,6 +116,7 @@ object BridgeContract {
     fun bundleToConfig(b: Bundle): ModuleConfig = ModuleConfig(
         masterEnabled = b.getBoolean(KEY_MASTER_ENABLED, ModuleConfig.DEFAULT_MASTER_ENABLED),
         mutePlayer = b.getBoolean(KEY_MUTE_PLAYER, ModuleConfig.DEFAULT_MUTE_PLAYER),
+        hideSearchHint = b.getBoolean(KEY_HIDE_SEARCH_HINT, ModuleConfig.DEFAULT_HIDE_SEARCH_HINT),
         adaptiveOverlayTheme = b.getBoolean(KEY_ADAPTIVE_OVERLAY_THEME, ModuleConfig.DEFAULT_ADAPTIVE_OVERLAY_THEME),
         hideMallTab = b.getBoolean(KEY_HIDE_MALL_TAB, ModuleConfig.DEFAULT_HIDE_MALL_TAB),
         hidePublishButton = b.getBoolean(KEY_HIDE_PUBLISH_BUTTON, ModuleConfig.DEFAULT_HIDE_PUBLISH_BUTTON),

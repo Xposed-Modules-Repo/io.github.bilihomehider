@@ -113,7 +113,7 @@ object HostBridgeClient {
                 lastLoadedVersion = parsed.configVersion
                 refreshTodayUsageLocked(ctx)
                 if (changed) {
-                    XLog.i("配置同步完成 ver=${parsed.configVersion} master=${parsed.masterEnabled} perm=${parsed.permanentBlockMode} adaptive=${parsed.adaptiveOverlayTheme} hideBottom=${parsed.hideMallTab}/${parsed.hidePublishButton}/${parsed.hideDynamicTab}")
+                    XLog.i("配置同步完成 ver=${parsed.configVersion} master=${parsed.masterEnabled} perm=${parsed.permanentBlockMode} adaptive=${parsed.adaptiveOverlayTheme} hideSearch=${parsed.hideSearchHint} hideBottom=${parsed.hideMallTab}/${parsed.hidePublishButton}/${parsed.hideDynamicTab}")
                 }
                 changed
             } else {

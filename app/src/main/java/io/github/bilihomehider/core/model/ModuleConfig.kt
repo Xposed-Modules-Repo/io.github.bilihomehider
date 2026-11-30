@@ -33,6 +33,7 @@ enum class FloatingPillMode(val id: String) {
 data class ModuleConfig(
     val masterEnabled: Boolean = DEFAULT_MASTER_ENABLED,
     val mutePlayer: Boolean = DEFAULT_MUTE_PLAYER,
+    val hideSearchHint: Boolean = DEFAULT_HIDE_SEARCH_HINT,
     val adaptiveOverlayTheme: Boolean = DEFAULT_ADAPTIVE_OVERLAY_THEME,
     val hideMallTab: Boolean = DEFAULT_HIDE_MALL_TAB,
     val hidePublishButton: Boolean = DEFAULT_HIDE_PUBLISH_BUTTON,
@@ -92,6 +93,7 @@ data class ModuleConfig(
 
         const val DEFAULT_MASTER_ENABLED = true
         const val DEFAULT_MUTE_PLAYER = true
+        const val DEFAULT_HIDE_SEARCH_HINT = true // 默认屏蔽搜索栏联想词 / 热搜提示
         const val DEFAULT_ADAPTIVE_OVERLAY_THEME = true // 默认跟随 B 站浅色/深色主题
         const val DEFAULT_HIDE_MALL_TAB = false // 可选隐藏底部「会员购」入口（默认关闭）
         const val DEFAULT_HIDE_PUBLISH_BUTTON = false // 可选隐藏底部「+ 发布」按钮（默认关闭）

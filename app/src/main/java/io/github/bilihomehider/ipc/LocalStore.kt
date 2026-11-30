@@ -26,6 +26,7 @@ class LocalStore(context: Context) {
     fun readConfig(): ModuleConfig = ModuleConfig(
         masterEnabled = configPrefs.getBoolean(BridgeContract.KEY_MASTER_ENABLED, ModuleConfig.DEFAULT_MASTER_ENABLED),
         mutePlayer = configPrefs.getBoolean(BridgeContract.KEY_MUTE_PLAYER, ModuleConfig.DEFAULT_MUTE_PLAYER),
+        hideSearchHint = configPrefs.getBoolean(BridgeContract.KEY_HIDE_SEARCH_HINT, ModuleConfig.DEFAULT_HIDE_SEARCH_HINT),
         adaptiveOverlayTheme = configPrefs.getBoolean(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME, ModuleConfig.DEFAULT_ADAPTIVE_OVERLAY_THEME),
         hideMallTab = configPrefs.getBoolean(BridgeContract.KEY_HIDE_MALL_TAB, ModuleConfig.DEFAULT_HIDE_MALL_TAB),
         hidePublishButton = configPrefs.getBoolean(BridgeContract.KEY_HIDE_PUBLISH_BUTTON, ModuleConfig.DEFAULT_HIDE_PUBLISH_BUTTON),
@@ -66,6 +67,7 @@ class LocalStore(context: Context) {
         configPrefs.edit()
             .putBoolean(BridgeContract.KEY_MASTER_ENABLED, clean.masterEnabled)
             .putBoolean(BridgeContract.KEY_MUTE_PLAYER, clean.mutePlayer)
+            .putBoolean(BridgeContract.KEY_HIDE_SEARCH_HINT, clean.hideSearchHint)
             .putBoolean(BridgeContract.KEY_ADAPTIVE_OVERLAY_THEME, clean.adaptiveOverlayTheme)
             .putBoolean(BridgeContract.KEY_HIDE_MALL_TAB, clean.hideMallTab)
             .putBoolean(BridgeContract.KEY_HIDE_PUBLISH_BUTTON, clean.hidePublishButton)

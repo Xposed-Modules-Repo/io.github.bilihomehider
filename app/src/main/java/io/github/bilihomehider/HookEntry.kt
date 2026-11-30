@@ -7,6 +7,7 @@ import io.github.bilihomehider.core.model.ModuleConfig
 import io.github.bilihomehider.hook.BiliAudioSilencer
 import io.github.bilihomehider.hook.BiliBottomBarGuard
 import io.github.bilihomehider.hook.BiliFeedGuard
+import io.github.bilihomehider.hook.BiliSearchBarGuard
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -30,11 +31,13 @@ class HookEntry : IXposedHookLoadPackage {
             silencer.install(lpparam.classLoader)
 
             val bottomBarGuard = BiliBottomBarGuard()
-            val feedGuard = BiliFeedGuard(silencer, bottomBarGuard)
+            val searchBarGuard = BiliSearchBarGuard()
+            val feedGuard = BiliFeedGuard(silencer, bottomBarGuard, searchBarGuard)
             bottomBarGuard.onTabSelectionChanged = { selectedHome ->
                 feedGuard.onBottomTabChanged(selectedHome)
             }
             bottomBarGuard.install(lpparam.classLoader)
+            searchBarGuard.install(lpparam.classLoader)
             feedGuard.install(lpparam.classLoader)
         } catch (t: Throwable) {
             XLog.e("主入口安装 Hook 异常（已忽略，不影响哔哩哔哩运行）", t)

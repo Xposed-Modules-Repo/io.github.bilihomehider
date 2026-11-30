@@ -36,7 +36,8 @@ import java.util.WeakHashMap
  */
 class BiliFeedGuard(
     private val audioSilencer: BiliAudioSilencer,
-    private val bottomBarGuard: BiliBottomBarGuard
+    private val bottomBarGuard: BiliBottomBarGuard,
+    private val searchBarGuard: BiliSearchBarGuard
 ) {
 
     private val feedRoots = Collections.newSetFromMap(WeakHashMap<ViewGroup, Boolean>())
@@ -128,6 +129,9 @@ class BiliFeedGuard(
                         if (!isMain) {
                             audioSilencer.setMuted(false, force = true)
                             overlayRenderer.removeFloatingPill()
+                            HostBridgeClient.refreshConfigIfNeeded()
+                            searchBarGuard.syncForActivity(act)
+                            act.window?.decorView?.post { searchBarGuard.syncForActivity(act) }
                             return
                         }
                         mainActivityRef = WeakReference(act)
@@ -135,7 +139,11 @@ class BiliFeedGuard(
                         applyForceLockIfRequested()
                         settleIfExpiredUnsettled()
                         bottomBarGuard.syncForActivity(act)
-                        act.window?.decorView?.post { bottomBarGuard.syncForActivity(act) }
+                        searchBarGuard.syncForActivity(act)
+                        act.window?.decorView?.post {
+                            bottomBarGuard.syncForActivity(act)
+                            searchBarGuard.syncForActivity(act)
+                        }
                         refreshAllTrackedRoots(forceMuteCheck = true)
                     } catch (t: Throwable) {
                         XLog.e("Activity#onResume 焦点同步异常（已忽略）", t)
@@ -256,12 +264,14 @@ class BiliFeedGuard(
             mainActivityRef = WeakReference(hostActivity)
             if (isResume || configChanged) {
                 bottomBarGuard.syncForActivity(hostActivity)
+                searchBarGuard.syncForActivity(hostActivity)
             }
         }
 
         if (configChanged || HostBridgeClient.config.configVersion != lastAppliedConfigVersion) {
             refreshAllTrackedRoots()
             bottomBarGuard.syncTracked()
+            searchBarGuard.syncTracked()
         }
 
         val fragName = fragment.javaClass.name
@@ -538,6 +548,7 @@ class BiliFeedGuard(
         } else {
             overlayRenderer.removeFloatingPill()
         }
+        searchBarGuard.syncTracked()
         syncAudioFocusState(force = forceMuteCheck)
     }
 

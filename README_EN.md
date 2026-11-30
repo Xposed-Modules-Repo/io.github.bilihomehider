@@ -12,7 +12,7 @@ An LSPosed / Xposed self-discipline module for Bilibili (`tv.danmaku.bili`). Blo
 
 ## Features
 
-- **Adaptive Shield & Mute**: Locally shields Live, Recommended, Hot, Anime, Film, and Event home tabs, matching Bilibili light/dark themes (or forced AMOLED black) while muting home previews and restoring audio immediately in video details.
+- **Adaptive Shield, Search Cleanup & Mute**: Locally shields Live, Recommended, Hot, Anime, Film, and Event home tabs matching Bilibili light/dark themes (or forced AMOLED black), clears trending and creator-update prompts in search bars by default, and mutes home previews while restoring audio immediately in video details.
 - **Timed Breaks / Permanent Block**: Default 15 min break (30 min custom cap) + 2h cooldown with one-tap early lock, or enable Permanent Block Mode to remove break access completely.
 - **Optional Limits**: Daily quota cap, scheduled curfew, and bottom-bar cleanup (hide Mall / `+` Publish / Dynamics, all off by default while always keeping Home and Me).
 - **Native Experience**: Material 3 UI, EN/ZH switching, and instant live hot-sync with zero restarts.

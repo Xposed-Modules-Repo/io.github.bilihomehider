@@ -12,6 +12,9 @@ object HookAnchors {
 
     const val TAB_HOST_CLASS = "com.bilibili.lib.homepage.widget.TabHost"
     const val TAB_HOST_CLICK_LISTENER_CLASS = "com.bilibili.lib.homepage.widget.TabHost\$a"
+    const val SWITCH_TEXT_VIEW_CLASS = "tv.danmaku.bili.widget.SwitchTextView"
+    const val TINT_SWITCH_TEXT_VIEW_CLASS = "com.bilibili.pegasus.widget.TintSwitchTextView"
+    const val BILI_SEARCH_VIEW_CLASS = "tv.danmaku.bili.widget.SearchView"
     const val IJK_LEGACY_PLAYER_CLASS = "tv.danmaku.ijk.media.player.IjkMediaPlayer"
     const val IJK_MODERN_PLAYER_CLASS = "com.bilibili.ijk.player.IJKMediaPlayer"
     const val ABS_LIVE_PLAYER_CLASS = "com.bilibili.bililive.blps.core.business.player.AbsLivePlayer"
@@ -29,6 +32,9 @@ object HookAnchors {
     const val KEY_DISABLED_REFRESH = 0x5B01_0006
     const val KEY_BOTTOM_BAR_GUARDED = 0x5B01_0007
     const val KEY_TAB_KIND = 0x5B01_0008
+    const val KEY_SEARCH_TEXT_GUARDED = 0x5B01_0009
+    const val KEY_ORIGINAL_SEARCH_TEXT = 0x5B01_000A
+    const val KEY_SEARCH_UPDATING = 0x5B01_000B
 
     const val OVERLAY_TAG = "bili_home_hider_overlay_v2"
 }

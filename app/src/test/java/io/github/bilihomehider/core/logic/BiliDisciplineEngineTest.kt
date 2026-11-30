@@ -29,6 +29,7 @@ class BiliDisciplineEngineTest {
         assertEquals(120, defaultConfig.cooldownMinutes)
         assertTrue(defaultConfig.masterEnabled)
         assertTrue(defaultConfig.mutePlayer)
+        assertTrue(defaultConfig.hideSearchHint)
         assertTrue(defaultConfig.adaptiveOverlayTheme)
         assertFalse(defaultConfig.showHint)
         assertFalse(defaultConfig.hideMallTab)
@@ -450,6 +451,37 @@ class BiliDisciplineEngineTest {
         assertFalse(BiliBottomBarMatcher.shouldHideTab(BottomTabKind.MALL, pausedCfg))
         assertFalse(BiliBottomBarMatcher.shouldHideTab(BottomTabKind.PUBLISH, pausedCfg))
         assertFalse(BiliBottomBarMatcher.shouldHideTab(BottomTabKind.DYNAMIC, pausedCfg))
+    }
+
+    @Test
+    fun searchHintPolicyGuardsHomeAndMainSearchAndRespectsMasterToggle() {
+        assertTrue(BiliSearchHintPolicy.shouldHideSearchHint(defaultConfig))
+        assertFalse(BiliSearchHintPolicy.shouldHideSearchHint(defaultConfig.copy(hideSearchHint = false)))
+        assertFalse(BiliSearchHintPolicy.shouldHideSearchHint(defaultConfig.copy(masterEnabled = false)))
+
+        assertTrue(BiliSearchHintPolicy.isNeutralPlaceholder(""))
+        assertTrue(BiliSearchHintPolicy.isNeutralPlaceholder("搜索"))
+        assertTrue(BiliSearchHintPolicy.isNeutralPlaceholder("Search"))
+        assertFalse(BiliSearchHintPolicy.isNeutralPlaceholder("花落桑u 19小时前更新"))
+        assertFalse(BiliSearchHintPolicy.isNeutralPlaceholder("热门搜索推荐词"))
+
+        assertTrue(BiliSearchHintPolicy.isHomeSearchTextWidget("tv.danmaku.bili.widget.SwitchTextView", "search_text"))
+        assertTrue(BiliSearchHintPolicy.isHomeSearchTextWidget("com.bilibili.pegasus.widget.TintSwitchTextView", null))
+        assertTrue(BiliSearchHintPolicy.isHomeSearchTextWidget("android.widget.TextView", "search_text"))
+        assertFalse(BiliSearchHintPolicy.isHomeSearchTextWidget("android.widget.TextView", "tab_text"))
+
+        assertTrue(
+            BiliSearchHintPolicy.isMainSearchHintTarget(
+                "com.bilibili.search2.ogv.OgvSearchView",
+                "com.bilibili.search2.BiliMainSearchActivity"
+            )
+        )
+        assertFalse(
+            BiliSearchHintPolicy.isMainSearchHintTarget(
+                "com.bilibili.app.comm.list.widget.search.TintSearchView",
+                "com.bilibili.app.comm.favorite.FavoriteActivity"
+            )
+        )
     }
 
     @Test

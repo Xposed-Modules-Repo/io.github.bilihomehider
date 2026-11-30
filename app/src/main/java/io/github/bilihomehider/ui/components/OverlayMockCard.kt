@@ -83,7 +83,7 @@ fun OverlayMockCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = s.mockSearchHint,
+                    text = if (config.hideSearchHint) s.searchBarPlaceholder else s.mockSearchHint,
                     color = searchFg,
                     fontSize = 11.sp,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
